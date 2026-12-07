@@ -89,17 +89,22 @@ async function checkFramedWaveform(artwork) {
   const geometry = await artwork.evaluate(icon => {
     const frame = icon.parentElement.getBoundingClientRect();
     const panel = icon.getBoundingClientRect();
+    const style = getComputedStyle(icon);
     return {
       size: [frame.width, frame.height],
       insets: [panel.left - frame.left, panel.top - frame.top, frame.right - panel.right, frame.bottom - panel.bottom],
       outerRadius: getComputedStyle(icon.parentElement).borderRadius,
-      innerRadius: getComputedStyle(icon).borderRadius,
+      innerRadius: style.borderRadius,
+      padding: style.padding,
+      background: style.backgroundColor,
     };
   });
   assert.deepEqual(geometry.size, [32, 32], "The mobile waveform tile must be 32px square");
   assert.deepEqual(geometry.insets, [4, 4, 4, 4], "The mobile waveform needs an even 4px frame");
   assert.equal(geometry.outerRadius, "8px", "The mobile waveform frame needs rounded corners");
   assert.equal(geometry.innerRadius, "4px", "The dark waveform panel needs rounded corners");
+  assert.equal(geometry.padding, "2px", "The waveform needs clearance on all four sides inside the panel");
+  assert.equal(geometry.background, "rgb(49, 81, 28)", "The padding must match the waveform’s dark green");
 }
 
 async function checkNavigationWaveform(page) {
@@ -113,7 +118,17 @@ async function checkNavigationWaveform(page) {
   const artwork = menu.locator('svg.wiki-menu-waveform[aria-hidden="true"]');
   assert.equal(await artwork.evaluate(icon => getComputedStyle(icon).backgroundImage), `url("${waveform}")`,
     "The menu button must use the navigation waveform on direct and instant navigation");
-  if (await menu.isVisible()) await checkFramedWaveform(artwork);
+  if (await menu.isVisible()) {
+    await checkFramedWaveform(artwork);
+    assert.equal(await artwork.evaluate(icon => getComputedStyle(icon).backgroundOrigin), "content-box",
+      "The menu artwork must fit inside the dark green padding");
+  } else {
+    const logo = await page.locator(".md-header .md-logo img").boundingBox();
+    const control = await page.locator('.md-header [data-md-component="palette"] label:visible').boundingBox();
+    assert(logo && control, "The desktop logo and theme button must be visible");
+    assert.deepEqual([logo.y, logo.width, logo.height], [control.y, control.width, control.height],
+      "The desktop waveform must match the theme button’s outer dimensions and vertical position");
+  }
 }
 
 async function checkFavicon(page) {

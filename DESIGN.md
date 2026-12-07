@@ -64,7 +64,7 @@ The theme switch, Wide and Search share the same top and bottom edges, 1px perim
 
 ## Reader components
 
-The desktop header, mobile menu button and open navigation drawer show eight tapered cream bars on dark green. The fourth bar from the left is the tallest. The mobile button and the logo in the open drawer each sit in a 32px tile. At the default text size, both have a 4px light green frame, 8px outer corners and 4px inner corners. The browser tab uses the same waveform with 2px of dark green padding on each side at 16 × 16 pixels.
+The desktop header, mobile menu button and open navigation drawer show eight tapered cream bars on dark green. The fourth bar from the left is the tallest. The desktop logo artwork is 32px square to match the height of the header buttons. The mobile button and the logo in the open drawer each sit in a 32px tile. At the default text size, both have a 4px light green frame, 8px outer corners and 4px inner corners. Inside each frame, 2px of dark green padding surrounds the waveform image. The browser tab uses the same waveform with 2px of dark green padding on each side at 16 × 16 pixels.
 
 Shared links display the publisher’s cream Soil Acoustics logo centred on a solid green background. The page title appears in the card caption. Set the default title and image in `project.extra.link_preview`. A page can supply its own `social_title` or `social_image`. Each image record declares its dimensions, media type and alt text, with either a project-relative `path` or an absolute HTTPS `url`.
 
