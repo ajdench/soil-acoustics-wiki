@@ -59,7 +59,7 @@ format = "pymdownx.superfences.fence_code_format"
 [project.theme]
 custom_dir = "overrides"
 logo = "assets/soil-acoustics-waveform.png"
-favicon = "assets/soil-acoustics-waveform.png"
+favicon = "assets/soil-acoustics-favicon.png"
 icon.menu = "wiki/waveform"
 font = false
 features = ["navigation.instant", "navigation.top", "search.highlight"]

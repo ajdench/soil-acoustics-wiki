@@ -32,6 +32,7 @@ body[data-md-color-accent] {
   --header-selected: var(--header-control-surface);
   --header-selected-text: var(--header-control-text);
   --header-control-height: 1.6rem;
+  --waveform-inset: .2rem;
   --header-control-radius: .4rem;
   --conditional: #a15c00;
   --conditional-transparent: rgb(161 92 0 / 10%);
@@ -155,8 +156,23 @@ body[data-md-color-accent] {
   transform: translate(-50%, -50%);
 }
 
-.wiki-menu-waveform {
+.md-header .md-header__button > .wiki-menu-waveform,
+.md-nav--primary > .md-nav__title[for="__drawer"] > .md-logo > img {
+  --waveform-size: calc(var(--header-control-height) - 2 * var(--waveform-inset));
+  width: var(--waveform-size);
+  height: var(--waveform-size);
+  border-radius: calc(var(--header-control-radius) - var(--waveform-inset));
+}
+
+.md-header .wiki-menu-waveform {
   background: url("soil-acoustics-waveform.png") center / contain no-repeat;
+}
+
+.md-nav--primary > .md-nav__title[for="__drawer"] > .md-logo {
+  box-sizing: border-box;
+  padding: var(--waveform-inset);
+  border-radius: var(--header-control-radius);
+  background-color: var(--header-control-surface);
 }
 
 [dir="rtl"] .md-header__button:not(.md-logo)[for="__search"] > svg {

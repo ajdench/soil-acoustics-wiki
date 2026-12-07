@@ -64,7 +64,7 @@ The theme switch, Wide and Search share the same top and bottom edges, 1px perim
 
 ## Reader components
 
-The browser tab, desktop header, mobile menu button and open navigation drawer all use the same waveform image. It centres eight tapered cream bars on green, with the tallest bar fourth from the left. At a tab size of 16 × 16 pixels, the waveform fits inside a 14 × 14 pixel square.
+The desktop header, mobile menu button and open navigation drawer show eight tapered cream bars on dark green. The fourth bar from the left is the tallest. The mobile button and the logo in the open drawer each sit in a 32px tile. At the default text size, both have a 4px light green frame, 8px outer corners and 4px inner corners. The browser tab uses the same waveform with 2px of dark green padding on each side at 16 × 16 pixels.
 
 Shared links display the publisher’s cream Soil Acoustics logo centred on a solid green background. The page title appears in the card caption. Set the default title and image in `project.extra.link_preview`. A page can supply its own `social_title` or `social_image`. Each image record declares its dimensions, media type and alt text, with either a project-relative `path` or an absolute HTTPS `url`.
 

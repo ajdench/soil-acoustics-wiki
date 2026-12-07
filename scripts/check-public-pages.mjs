@@ -85,21 +85,40 @@ async function checkHead(page, route) {
     new URL("llms.txt", canonical).href);
 }
 
+async function checkFramedWaveform(artwork) {
+  const geometry = await artwork.evaluate(icon => {
+    const frame = icon.parentElement.getBoundingClientRect();
+    const panel = icon.getBoundingClientRect();
+    return {
+      size: [frame.width, frame.height],
+      insets: [panel.left - frame.left, panel.top - frame.top, frame.right - panel.right, frame.bottom - panel.bottom],
+      outerRadius: getComputedStyle(icon.parentElement).borderRadius,
+      innerRadius: getComputedStyle(icon).borderRadius,
+    };
+  });
+  assert.deepEqual(geometry.size, [32, 32], "The mobile waveform tile must be 32px square");
+  assert.deepEqual(geometry.insets, [4, 4, 4, 4], "The mobile waveform needs an even 4px frame");
+  assert.equal(geometry.outerRadius, "8px", "The mobile waveform frame needs rounded corners");
+  assert.equal(geometry.innerRadius, "4px", "The dark waveform panel needs rounded corners");
+}
+
 async function checkNavigationWaveform(page) {
   const favicon = await page.locator('head link[rel~="icon"]').evaluate(link => link.href);
-  assert.equal(favicon, new URL("assets/soil-acoustics-waveform.png", base).href);
+  assert.equal(favicon, new URL("assets/soil-acoustics-favicon.png", base).href);
+  const waveform = new URL("assets/soil-acoustics-waveform.png", base).href;
   for (const selector of [".md-header .md-logo img", ".md-nav__title .md-logo img"]) {
-    assert.equal(await page.locator(selector).evaluate(image => image.src), favicon, selector);
+    assert.equal(await page.locator(selector).evaluate(image => image.src), waveform, selector);
   }
   const menu = page.locator('.md-header label[for="__drawer"]');
   const artwork = menu.locator('svg.wiki-menu-waveform[aria-hidden="true"]');
-  assert.equal(await artwork.evaluate(icon => getComputedStyle(icon).backgroundImage), `url("${favicon}")`,
-    "The menu button must use the favicon on direct and instant navigation");
+  assert.equal(await artwork.evaluate(icon => getComputedStyle(icon).backgroundImage), `url("${waveform}")`,
+    "The menu button must use the navigation waveform on direct and instant navigation");
+  if (await menu.isVisible()) await checkFramedWaveform(artwork);
 }
 
 async function checkFavicon(page) {
   const href = await page.locator('head link[rel~="icon"]').evaluate(link => link.href);
-  assert.equal(href, new URL("assets/soil-acoustics-waveform.png", base).href);
+  assert.equal(href, new URL("assets/soil-acoustics-favicon.png", base).href);
   const samples = await page.evaluate(async href => {
     const image = new Image();
     image.src = href;
@@ -124,13 +143,15 @@ async function checkFavicon(page) {
       const middle = axis.map(x => isInk(x, size / 2));
       const starts = axis.filter(x => middle[x] && !middle[x - 1]);
       const peak = columns.find(x => isInk(x, rows[0]));
-      result.push({ size, margins, bars: starts.length, peak, peakBar: starts.filter(x => x <= peak).length });
+      const corner = Array.from(data.slice(0, 4));
+      result.push({ size, margins, corner, bars: starts.length, peak, peakBar: starts.filter(x => x <= peak).length });
     }
     return result;
   }, href);
   assert.deepEqual(samples.map(sample => sample.size), [64, 32, 16]);
-  for (const { size, margins } of samples) {
-    assert.deepEqual(margins, Array(4).fill(size / 16), `Incorrect waveform margins at ${size}px`);
+  for (const { size, margins, corner } of samples) {
+    assert.deepEqual(margins, Array(4).fill(size / 8), `Incorrect waveform margins at ${size}px`);
+    assert.deepEqual(corner, [49, 81, 28, 255], "Favicon padding must use the waveform’s opaque dark green");
   }
   const large = samples[0];
   assert.equal(large.bars, 8, "The reference waveform has eight separate bars");
@@ -210,7 +231,9 @@ for (const [engine, browserType, width] of [["chromium", chromium, 1440], ["webk
       const menu = page.getByRole("button", { name: "Navigation", exact: true });
       await menu.press("Enter");
       await page.locator('.md-header [for="__drawer"][aria-expanded="true"]').waitFor();
-      await page.locator(".md-nav__title .md-logo img").waitFor();
+      const drawerArtwork = page.locator(".md-nav__title .md-logo img");
+      await drawerArtwork.waitFor();
+      await checkFramedWaveform(drawerArtwork);
       await page.keyboard.press("Escape");
       await page.locator('.md-header [for="__drawer"][aria-expanded="false"]').waitFor();
       assert(await menu.evaluate(element => element === document.activeElement), "Closing the drawer returns focus to its button");
