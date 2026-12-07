@@ -10,7 +10,7 @@ description: "Watch or download the Soil Acoustics segment from Times Radio on 7
 Times Radio broadcast this segment on 7 December 2026. The clip runs for 5 minutes 5 seconds. [SRC-056](../sources.md#src-056)
 
 <div class="broadcast-clip">
-  <video controls playsinline preload="metadata" width="1920" height="1080" poster="../assets/media/soil-acoustics-times-radio.jpg" aria-label="Soil Acoustics on Times Radio">
+  <video controls playsinline preload="none" width="1920" height="1080" poster="../assets/media/soil-acoustics-times-radio.jpg" aria-label="Soil Acoustics on Times Radio">
     <source src="../assets/media/soil-acoustics-times-radio.mp4" type="video/mp4">
     Your browser can download the clip using the link below.
   </video>
@@ -23,6 +23,6 @@ Times Radio broadcast this segment on 7 December 2026. The clip runs for 5 minut
 
 ## Save to Photos on iPhone
 
-If **Save or share video** is available, tap it and choose **Save Video**. If prompted, tap **Open share sheet** when the file is ready.
+Tap **Save or share video**. If **Open share sheet** appears, tap it when the file is ready. Choose **Save Video** to add the clip to Photos.
 
 You can also tap **Download MP4**. In **Files**, open **Downloads**, touch and hold the clip, then choose **Share** and **Save Video**.
