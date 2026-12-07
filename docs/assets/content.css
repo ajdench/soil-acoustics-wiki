@@ -41,3 +41,28 @@ html[data-layout-width="wide"] .md-content__inner.md-typeset {
 .md-typeset .source-citations a:not(:hover) { text-decoration: none; }
 .md-typeset .source-citations a::before,
 .md-typeset .source-citations a::after { content: none; }
+
+.broadcast-clip {
+  max-inline-size: var(--reader-measure);
+}
+.broadcast-clip video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--component-radius, .4rem);
+}
+.clip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block-start: .75rem;
+}
+.clip-actions [hidden] {
+  display: none;
+}
+.broadcast-clip .clip-status {
+  margin: 0;
+}
+.broadcast-clip .clip-status:not(:empty) {
+  margin-block-start: .5rem;
+}

@@ -9,6 +9,7 @@ extra_javascript = ["assets/vendor/mermaid.min.js", "assets/mermaid-adapter.js",
 nav = [
   {"Overview" = "index.md"},
   {"Company and product" = "company-and-product.md"},
+  {"Times Radio clip" = "times-radio/index.md"},
   {"Research evidence" = "research-evidence.md"},
   {"Monitoring systems" = "monitoring-systems.md"},
   {"Website and field guide" = "website-review.md"},

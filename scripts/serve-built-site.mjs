@@ -24,6 +24,7 @@ const contentTypes = new Map([
   [".js", "text/javascript; charset=utf-8"],
   [".json", "application/json; charset=utf-8"],
   [".map", "application/json; charset=utf-8"],
+  [".mp4", "video/mp4"],
   [".png", "image/png"],
   [".svg", "image/svg+xml; charset=utf-8"],
   [".txt", "text/plain; charset=utf-8"],
@@ -65,16 +66,40 @@ const server = http.createServer((request, response) => {
   }
 
   const stat = fs.statSync(filePath);
-  response.writeHead(200, {
+  const contentType = contentTypes.get(path.extname(filePath).toLowerCase()) || "application/octet-stream";
+  const headers = {
     "Cache-Control": "no-store",
     "Content-Length": stat.size,
-    "Content-Type": contentTypes.get(path.extname(filePath).toLowerCase()) || "application/octet-stream",
-  });
+    "Content-Type": contentType,
+  };
+  let range;
+  if (contentType === "video/mp4") {
+    headers["Accept-Ranges"] = "bytes";
+    const requested = request.method === "GET" && !request.headers["if-range"]
+      && /^bytes=(\d*)-(\d*)$/i.exec(request.headers.range || "");
+    if (requested && (requested[1] || requested[2])) {
+      const [, first, last] = requested;
+      const start = first ? Number(first) : Math.max(0, stat.size - Number(last));
+      const end = first && last ? Math.min(Number(last), stat.size - 1) : stat.size - 1;
+      if (start > end) {
+        response.writeHead(416, { ...headers, "Content-Length": 0, "Content-Range": `bytes */${stat.size}` });
+        response.end();
+        return;
+      }
+      range = { start, end };
+      headers["Content-Length"] = end - start + 1;
+      headers["Content-Range"] = `bytes ${start}-${end}/${stat.size}`;
+    }
+  }
+  response.writeHead(range ? 206 : 200, headers);
   if (request.method === "HEAD") {
     response.end();
     return;
   }
-  fs.createReadStream(filePath).pipe(response);
+  const stream = fs.createReadStream(filePath, range);
+  response.on("close", () => stream.destroy());
+  stream.on("error", error => response.destroy(error));
+  stream.pipe(response);
 });
 
 server.listen(port, host, () => {

@@ -63,5 +63,6 @@ resource: ../../docs/sources.md
 - [SRC-053 · Acoustics 2026 final conference programme](src-053.md) — Institute of Acoustics.
 - [SRC-054 · Soil Ecoacoustics — Listening In to Soil Health](src-054.md) — Andrew Baker and Karthik Ashok.
 - [SRC-055 · Sounds of the underground, data and analysis code, version 1 (2024)](src-055.md) — Jake M. Robinson, Alex Taylor, Nicole Fickling, Xin Sun and Martin F. Breed.
+- [SRC-056 · Soil Acoustics on Times Radio, 7 December 2026](src-056.md) — Times Radio.
 
 [Claim records](../evidence/claims.md)

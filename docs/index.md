@@ -12,6 +12,8 @@ description: "Meet the company behind the Soil Acoustic Meter, explore the field
 
 Soil Acoustics Ltd sells a handheld meter with a probe that picks up vibrations from animals moving and feeding below ground. Its online service gives each recording a score. Farmers can use that score to flag places worth investigating. How closely it reflects the number or variety of animals on a particular farm remains an open question. [SRC-002](sources.md#src-002), [SRC-003](sources.md#src-003), [SRC-023](sources.md#src-023)
 
+Watch [Soil Acoustics on Times Radio](times-radio/index.md), a five-minute clip from the 7 December 2026 broadcast.
+
 ## From earthworm surveys to a company { #the-company }
 
 <span id="research-origins"></span>

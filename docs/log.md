@@ -7,6 +7,10 @@ status: "stable"
 
 # Research and change log
 
+## 2026-12-07
+
+Added the [Times Radio clip](times-radio/index.md) from the 7 December broadcast, with playback and an MP4 download. [SRC-056](sources.md#src-056)
+
 ## 2026-11-23
 
 The appearance switch, page-width switch and Search share one height, a pale green resting fill and green hover and press states derived from the wiki accent. The current page and current section use a slightly stronger green highlight and bold text. Both sidebars use the same treatment without a leading stripe. See the [Standard proposals](llm-wiki/standard-proposals.md) for the upstream change and the exception to the pinned header colours.

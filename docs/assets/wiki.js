@@ -282,10 +282,59 @@
     }
   }
 
+  function enableClipSharing() {
+    const clip = document.querySelector(".broadcast-clip");
+    const button = clip?.querySelector("[data-share-clip]");
+    if (!button || button.onclick || !navigator.share || !navigator.canShare) return;
+
+    const download = clip.querySelector("a[download]");
+    const status = clip.querySelector("[role='status']");
+    const fileOptions = { type: "video/mp4" };
+    const probe = new File([" "], download.download, fileOptions);
+    if (!navigator.canShare({ files: [probe] })) return;
+
+    let file;
+    button.hidden = false;
+    button.onclick = async () => {
+      if (button.getAttribute("aria-disabled") === "true") return;
+      button.setAttribute("aria-disabled", "true");
+      try {
+        if (!file) {
+          status.textContent = "Preparing the video…";
+          const response = await fetch(download.href);
+          if (!response.ok) throw new Error("Video download failed");
+          const prepared = new File([await response.blob()], download.download, fileOptions);
+          if (!button.isConnected) return;
+          if (!navigator.canShare({ files: [prepared] })) {
+            button.hidden = true;
+            status.textContent = "Use Download MP4 to save this video.";
+            return;
+          }
+          file = prepared;
+          button.textContent = "Open share sheet";
+          // A large download can outlast Safari's transient user activation.
+          if (!navigator.userActivation?.isActive) {
+            status.textContent = "Video ready. Tap Open share sheet.";
+            return;
+          }
+        }
+        status.textContent = "";
+        await navigator.share({ files: [file] });
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          status.textContent = "Sharing is unavailable. Use Download MP4 to save the video.";
+        }
+      } finally {
+        button.removeAttribute("aria-disabled");
+      }
+    };
+  }
+
   const boot = () => {
     observeContents();
     observeNativePalette();
     observeHeaderActions();
+    enableClipSharing();
     document.querySelectorAll("[data-graph-view]").forEach(render);
     scheduleSearchAccent();
   };

@@ -4,6 +4,8 @@ The owner publishes the original research notes, analysis and editorial text for
 
 ## Sources and review evidence
 
+The wiki hosts the five-minute Soil Acoustics excerpt from the Times Radio broadcast of 7 December 2026. The wiki owner confirmed permission for public viewing and downloading of this clip. The broadcast rights remain with the rights holder. [Broadcast source record](knowledge/sources/src-056.md)
+
 The link preview uses the Soil Acoustics Ltd logo. The company hosts the cream-on-green artwork on its own website and retains its rights to the mark. [Publisher’s logo](https://soilacoustics.com/wp-content/uploads/2025/04/Logo-Green-BG-scaled.jpg)
 
 The favicon, header and mobile navigation use the supplied crop of the eight bars at the right of the Soil Acoustics wordmark. [Publisher’s wordmark](https://soilacoustics.com/wp-content/uploads/2024/11/Logo-Natural-No-BG-e1732707867807-1024x388.png)
